@@ -1,0 +1,12 @@
+{
+    "model_name": "Logistic Regression",
+    "model_version": "1.0.0",
+    "selection_criteria": "Highest recall and ROC-AUC",
+    "metrics": {
+        "Accuracy": 0.7879525677442626,
+        "Precision": 0.3685918234912395,
+        "Recall": 0.7369445345442751,
+        "F1_Score": 0.49140261706499405,
+        "ROC_AUC": 0.8488262219088393
+    }
+}

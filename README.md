@@ -1,20 +1,19 @@
-
 # Patient Complaint Escalation Prediction
 
-## Project Overview
+## 1. Project Overview
 This project uses Machine Learning to predict whether a patient complaint may escalate into a formal grievance. It supports proactive complaint management in healthcare organizations.
 
-## Problem Statement
+## 2. Problem Statement
 Healthcare providers face reputational and regulatory risks when patient complaints escalate beyond initial resolution. This project predicts formal escalation using complaint-related features.
 
-## Objectives
+## 3. Objectives
 - Identify complaints with a higher risk of formal escalation.
-- Apply machine learning classification algorithms.
+- Apply multiple machine learning classification algorithms.
 - Handle class imbalance.
 - Evaluate model performance.
-- Develop a modular and reusable prediction application.
+- Develop a modular and reusable ML pipeline.
 
-## Dataset
+## 4. Dataset
 - Dataset: Healthcare Service Assurance
 - Records: 110,892
 - Original features: 37
@@ -23,19 +22,19 @@ Healthcare providers face reputational and regulatory risks when patient complai
 - 0: Not Escalated
 - 1: Escalated
 
-## Machine Learning Algorithms
+## 5. Machine Learning Algorithms
 1. Logistic Regression
 2. Decision Tree
 3. Random Forest
 4. Support Vector Machine (SVM)
 5. XGBoost
 
-## Data Splitting
+## 6. Data Splitting
 - Training: 80%
 - Testing: 20%
 - Stratified splitting
 
-## Model Evaluation
+## 7. Model Evaluation
 
 | Model | Accuracy | Precision | Recall | F1-score | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
@@ -45,10 +44,23 @@ Healthcare providers face reputational and regulatory risks when patient complai
 | SVM | 79.30% | 37.45% | 72.98% | 49.50% | 84.82% |
 | XGBoost | 79.91% | 38.06% | 70.91% | 49.53% | 83.70% |
 
-## Final Model
+## 8. Final Model
 Balanced Logistic Regression was selected based on its highest recall (73.69%) and ROC-AUC (84.88%).
 
-## Technology Stack
+## 9. Enterprise ML Architecture
+- Config: Centralized configuration.
+- Preprocessing: Data loading, splitting, and transformation.
+- Features: Feature selection.
+- Models: Training, saving, and loading.
+- Evaluation: Model performance measurement.
+- Prediction: Complaint escalation prediction.
+- Utils: Input data validation.
+- Logging: Application activity and error logging.
+- Exceptions: Custom exception handling.
+- Artifacts: Saved model and metadata.
+- Outputs: Evaluation reports and logs.
+
+## 10. Technology Stack
 - Python
 - Pandas
 - NumPy
@@ -59,36 +71,49 @@ Balanced Logistic Regression was selected based on its highest recall (73.69%) a
 - Joblib
 - Jupyter Notebook
 
-## Application Workflow
+## 11. Enterprise Features
+- Modular code organization
+- Centralized configuration
+- Reusable preprocessing and prediction components
+- Input data validation
+- Custom exception handling
+- Application logging
+- Model artifact management
+- Evaluation report generation
+
+## 12. Application Workflow
 1. Data loading
 2. Feature selection
-3. Train-test splitting
-4. Data preprocessing
-5. Model training
-6. Model evaluation
-7. Final model saving
-8. Complaint escalation prediction
+3. Data validation
+4. Train-test splitting
+5. Data preprocessing
+6. Model training
+7. Model evaluation
+8. Final model selection
+9. Model saving
+10. Model loading and prediction
 
-## Installation
+## 13. Installation
 
 Install dependencies:
 
     pip install -r requirements.txt
 
-## Run Training Pipeline
+## 14. Run Training Pipeline
 
     python -c "from main import run_training_pipeline; run_training_pipeline()"
 
-## Prediction
+## 15. Prediction
 The prediction module loads the saved model and returns:
 - Predicted escalation status
 - Escalation probability
 
-## Future Enhancements
+## 16. Future Enhancements
 - Web-based prediction interface
 - Real-time complaint assessment
 - Explainable AI integration
 - Model monitoring
+- Prediction history management
 
-## Disclaimer
+## 17. Disclaimer
 This project is developed for academic purposes. Predictions support complaint-risk assessment and do not replace human review or regulatory decisions.
