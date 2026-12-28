@@ -18,3 +18,8 @@ dataset/
 terminal_commands.txt
 terminal_log.txt
 /patient_complaint_escalation_pipeline.pkl
+# Pytest cache
+.pytest_cache/
+
+# Environment files
+.env
