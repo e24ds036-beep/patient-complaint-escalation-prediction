@@ -1,96 +1,50 @@
 
-import os
 import joblib
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from pathlib import Path
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    roc_auc_score,
-    classification_report,
-    ConfusionMatrixDisplay
-)
+from sklearn.metrics import ConfusionMatrixDisplay
 
-from main import prepare_training_data
-from config.config import SELECTED_FEATURES, PROJECT_ROOT
+from config.config import PROJECT_ROOT, SELECTED_FEATURES
+from src.pipeline.pipeline_runner import run_training_pipeline
 
 
 def run_pipeline():
+    """
+    Execute the complete ML pipeline,
+    evaluate the model and save project outputs.
+    """
 
-    print("Starting Patient Complaint Escalation Pipeline...")
+    print("\nStarting Patient Complaint Escalation Pipeline...")
 
-    # 1. Data preparation
-    (
-        X_train,
-        X_test,
-        y_train,
-        y_test,
-        preprocessor
-    ) = prepare_training_data()
+    # 1. Run complete ML workflow
+    model, results, matrix = run_training_pipeline()
 
-    print("Data preparation completed.")
-
-    # 2. Model training
-    model = LogisticRegression(
-        class_weight="balanced",
-        max_iter=1000,
-        random_state=42
-    )
-
-    model.fit(X_train, y_train)
-
-    print("Model training completed.")
-
-    # 3. Testing and prediction
-    y_pred = model.predict(X_test)
-    y_probability = model.predict_proba(X_test)[:, 1]
-
-    print("Model testing completed.")
-
-    # 4. Model evaluation
-    results = {
-        "Accuracy": accuracy_score(y_test, y_pred),
-        "Precision": precision_score(y_test, y_pred, zero_division=0),
-        "Recall": recall_score(y_test, y_pred, zero_division=0),
-        "F1 Score": f1_score(y_test, y_pred, zero_division=0),
-        "ROC AUC": roc_auc_score(y_test, y_probability)
-    }
-
-    print("\nModel Evaluation Results:")
-    for metric, value in results.items():
-        print(f"{metric}: {value:.4f}")
-
-    print("\nClassification Report:")
-    print(classification_report(y_test, y_pred, zero_division=0))
-
-    # 5. Output directories
-    project_root = Path(PROJECT_ROOT)
-    artifact_dir = project_root / "artifacts"
-    output_dir = project_root / "outputs"
+    # 2. Create output directories
+    artifact_dir = PROJECT_ROOT / "artifacts"
+    output_dir = PROJECT_ROOT / "outputs"
 
     artifact_dir.mkdir(parents=True, exist_ok=True)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # 6. Save evaluation results
-    pd.DataFrame([results]).to_csv(
+    # 3. Save evaluation results
+    results_df = pd.DataFrame([results])
+
+    results_df.to_csv(
         output_dir / "pipeline_evaluation_results.csv",
         index=False
     )
 
-    # 7. Save confusion matrix graph
-    display = ConfusionMatrixDisplay.from_predictions(
-        y_test,
-        y_pred,
-        display_labels=["Not Escalated", "Escalated"],
-        cmap="Blues"
+    # 4. Save confusion matrix
+    display = ConfusionMatrixDisplay(
+        confusion_matrix=matrix,
+        display_labels=["Not Escalated", "Escalated"]
     )
 
-    display.ax_.set_title("Patient Complaint Escalation - Confusion Matrix")
+    display.plot(cmap="Blues")
+    display.ax_.set_title(
+        "Patient Complaint Escalation - Confusion Matrix"
+    )
 
     plt.tight_layout()
     plt.savefig(
@@ -99,20 +53,22 @@ def run_pipeline():
     )
     plt.close()
 
-    # 8. Save trained model separately
+    # 5. Save trained ML pipeline
     joblib.dump(
         {
             "model": model,
-            "preprocessor": preprocessor,
             "selected_features": SELECTED_FEATURES
         },
         artifact_dir / "pipeline_complaint_escalation_model.pkl"
     )
 
+    print("\nEvaluation results saved.")
+    print("Confusion matrix saved.")
+    print("Trained model saved.")
     print("\nPipeline completed successfully!")
-    print("Model and evaluation results saved.")
+
+    return model, results
 
 
 if __name__ == "__main__":
     run_pipeline()
-    
